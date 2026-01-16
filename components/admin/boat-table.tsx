@@ -48,7 +48,7 @@ export function BoatTable({ boats }: BoatTableProps) {
               <TableHead>{vi.boat.boatNumber}</TableHead>
               <TableHead>{vi.boat.ownerName}</TableHead>
               <TableHead>{vi.boat.district}</TableHead>
-              <TableHead>{vi.boat.boatType}</TableHead>
+              <TableHead>{vi.boat.boatGroup}</TableHead>
               <TableHead className="text-right">{vi.admin.generateQR}</TableHead>
             </TableRow>
           </TableHeader>
@@ -61,7 +61,7 @@ export function BoatTable({ boats }: BoatTableProps) {
                 <TableCell className="font-medium">{boat.boat_number}</TableCell>
                 <TableCell>{boat.owner_name}</TableCell>
                 <TableCell>{boat.district}</TableCell>
-                <TableCell>{boat.boat_type}</TableCell>
+                <TableCell>{boat.boat_group}</TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
                     <Button
