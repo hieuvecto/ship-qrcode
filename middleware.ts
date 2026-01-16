@@ -1,9 +1,17 @@
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
+// Skip authentication in development mode (for local testing without Google OAuth)
+const SKIP_AUTH = process.env.SKIP_AUTH === "true";
+
 export default auth((req) => {
   const isLoggedIn = !!req.auth;
   const isAdminRoute = req.nextUrl.pathname.startsWith("/admin");
+
+  // Skip auth protection if SKIP_AUTH is enabled
+  if (SKIP_AUTH) {
+    return NextResponse.next();
+  }
 
   // Protect admin routes
   if (isAdminRoute && !isLoggedIn) {

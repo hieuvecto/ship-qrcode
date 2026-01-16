@@ -77,6 +77,22 @@ __tests__/               # Jest tests
 
 ## Environment Setup
 
+### Local Development (No Google Cloud Required)
+
+For quick local testing without setting up Google Cloud:
+
+```bash
+cp .env.local.development .env.local
+npm run dev
+```
+
+This enables:
+- `USE_MOCK_DATA=true` - Uses 50+ mock boats from `lib/mock-data.ts`
+- `SKIP_AUTH=true` - Bypasses authentication, direct admin access
+- Admin shows "DEV MODE" badge
+
+### Production Setup
+
 1. Copy `.env.example` to `.env.local`
 2. Configure Google Sheets API:
    - Create a service account in Google Cloud Console
@@ -88,6 +104,7 @@ __tests__/               # Jest tests
    - Add authorized redirect URIs: `http://localhost:3000/api/auth/callback/google`
    - Generate NEXTAUTH_SECRET: `openssl rand -base64 32`
 4. Add admin emails to `ADMIN_EMAILS` (comma-separated)
+5. Set `USE_MOCK_DATA=false` and `SKIP_AUTH=false`
 
 ## Google Sheets Data Structure
 

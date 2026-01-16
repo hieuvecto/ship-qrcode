@@ -34,7 +34,33 @@ A Next.js web application for managing ~5,000 fishing boats in Da Nang using Goo
 
 ## Getting Started
 
-### Prerequisites
+### Option 1: Quick Start (5 Minutes - No Google Cloud Setup)
+
+Perfect for local development and testing:
+
+```bash
+# Install dependencies
+npm install
+
+# Copy development config (enables mock data & skips auth)
+cp .env.local.development .env.local
+
+# Start the server
+npm run dev
+```
+
+🎉 Done! Visit:
+- Home: http://localhost:3000
+- Admin Dashboard: http://localhost:3000/admin (no login needed)
+- Sample Boat: http://localhost:3000/boats/1
+
+See [DEVELOPMENT.md](./DEVELOPMENT.md) for detailed local development guide.
+
+### Option 2: Full Setup (With Google Cloud)
+
+For production deployment or testing with real data.
+
+#### Prerequisites
 
 - Node.js 20 or higher
 - npm or yarn
@@ -43,7 +69,7 @@ A Next.js web application for managing ~5,000 fishing boats in Da Nang using Goo
   - Service Account created
   - OAuth 2.0 credentials configured
 
-### Installation
+#### Installation
 
 1. Clone the repository:
 
@@ -69,6 +95,29 @@ cp .env.example .env.local
    - NextAuth Google OAuth credentials
    - Admin emails (comma-separated)
    - NEXTAUTH_SECRET (generate with `openssl rand -base64 32`)
+
+### Quick Start (Local Development Without Google Cloud)
+
+For local testing without setting up Google Cloud services:
+
+```bash
+# Copy the development configuration
+cp .env.local.development .env.local
+
+# Start the development server
+npm run dev
+```
+
+This will enable:
+- **Mock Data Mode**: Uses 50+ sample boats instead of Google Sheets
+- **Skip Authentication**: No Google OAuth required, direct access to admin
+
+Access the application:
+- Home: http://localhost:3000
+- Admin Dashboard: http://localhost:3000/admin (no login required)
+- Sample Boat: http://localhost:3000/boats/1
+
+The admin dashboard will show a "DEV MODE" badge when authentication is bypassed.
 
 ### Google Cloud Setup
 
@@ -203,6 +252,7 @@ Make sure to set all environment variables from `.env.example` in your deploymen
 
 ## Documentation
 
+- [DEVELOPMENT.md](./DEVELOPMENT.md) - **Local development guide with mock data**
 - [CLAUDE.md](./CLAUDE.md) - Project guidelines for AI assistants
 - [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) - Detailed implementation documentation
 - [PRD.md](./PRD.md) - Product Requirements Document
@@ -211,10 +261,11 @@ Make sure to set all environment variables from `.env.example` in your deploymen
 
 For issues or questions:
 
-1. Check the documentation in `CLAUDE.md`
-2. Review the implementation plan in `IMPLEMENTATION_PLAN.md`
-3. Run tests to verify functionality
-4. Check Next.js logs for errors
+1. **Quick Start:** See `DEVELOPMENT.md` for local testing without Google Cloud
+2. Check the documentation in `CLAUDE.md`
+3. Review the implementation plan in `IMPLEMENTATION_PLAN.md`
+4. Run tests to verify functionality: `npm test`
+5. Check Next.js logs for errors
 
 ## License
 
