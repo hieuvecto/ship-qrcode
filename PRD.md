@@ -1,4 +1,4 @@
-# PRD: Da Nang Fishing Boat QR Management System
+# PRD: QR Code Tàu Cá Đà Nẵng
 
 ## 1. Project Overview
 

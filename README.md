@@ -1,4 +1,4 @@
-# Hệ thống Quản lý Tàu Cá Đà Nẵng
+# QR Code Tàu Cá Đà Nẵng
 
 A Next.js web application for managing ~5,000 fishing boats in Da Nang using Google Sheets as the database. Admins can generate branded QR codes for each boat, and public users can scan QR codes to view real-time boat details.
 

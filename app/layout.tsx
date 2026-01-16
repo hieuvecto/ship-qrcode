@@ -16,8 +16,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Hệ thống Quản lý Tàu Cá Đà Nẵng",
-  description: "Hệ thống quản lý và tra cứu thông tin tàu cá bằng mã QR - Sở Nông nghiệp và Phát triển Nông thôn Đà Nẵng",
+  title: "QR Code Tàu Cá Đà Nẵng",
+  description: "Tra cứu thông tin tàu cá nhanh chóng và chính xác thông qua mã QR - Sở Nông nghiệp và Phát triển Nông thôn Đà Nẵng",
 };
 
 export default function RootLayout({

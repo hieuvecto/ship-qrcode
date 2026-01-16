@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Da Nang Fishing Boat QR Management System - A Next.js web application to manage ~5,000 fishing boats using Google Sheets as the database. Admins generate branded QR codes for each boat; public users scan QRs to view real-time boat details.
+QR Code Tàu Cá Đà Nẵng - A Next.js web application to manage ~5,000 fishing boats using Google Sheets as the database. Admins generate branded QR codes for each boat; public users scan QRs to view real-time boat details.
 
 ## Commands
 

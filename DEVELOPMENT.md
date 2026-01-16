@@ -1,6 +1,6 @@
 # Local Development Guide
 
-This guide explains how to test the Da Nang Fishing Boat QR Management System locally without setting up Google Cloud services.
+This guide explains how to test the QR Code Tàu Cá Đà Nẵng system locally without setting up Google Cloud services.
 
 ## Quick Start (5 minutes)
 

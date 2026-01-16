@@ -12,7 +12,7 @@ export default function Home() {
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <Ship className="h-6 w-6 text-blue-600" />
-            <h1 className="text-xl font-bold">Hệ thống Quản lý Tàu Cá</h1>
+            <h1 className="text-xl font-bold">QR Code Tàu Cá</h1>
           </div>
           <Button asChild variant="outline">
             <Link href="/admin">
@@ -32,7 +32,7 @@ export default function Home() {
             </div>
           </div>
           <h2 className="text-4xl font-bold tracking-tight">
-            Hệ thống Quản lý Tàu Cá Đà Nẵng
+            QR Code Tàu Cá Đà Nẵng
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Tra cứu thông tin tàu cá nhanh chóng và chính xác thông qua mã QR
@@ -101,7 +101,6 @@ export default function Home() {
                     value={`${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/boats/1`}
                     size={200}
                     level="H"
-                    includeMargin={true}
                   />
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground text-center">
@@ -206,7 +205,7 @@ export default function Home() {
       <footer className="border-t bg-white/80 backdrop-blur-sm mt-16">
         <div className="container mx-auto px-4 py-8 text-center text-sm text-muted-foreground">
           <p>
-            Hệ thống Quản lý Tàu Cá Đà Nẵng
+            QR Code Tàu Cá Đà Nẵng
           </p>
           <p className="mt-1">
             Sở Nông nghiệp và Phát triển Nông thôn Thành phố Đà Nẵng
