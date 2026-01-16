@@ -1,4 +1,5 @@
-import { auth, signOut } from "@/lib/auth";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,11 +12,12 @@ import {
 import { Ship, User, LogOut } from "lucide-react";
 import { vi } from "@/locales/vi";
 import Link from "next/link";
+import { SignOutButton } from "./sign-out-button";
 
 const SKIP_AUTH = process.env.SKIP_AUTH === "true";
 
 export async function AdminHeader() {
-  const session = await auth();
+  const session = await getServerSession(authOptions);
 
   // Use mock user in development mode
   const userName = SKIP_AUTH
@@ -55,19 +57,7 @@ export async function AdminHeader() {
                 </Link>
               </DropdownMenuItem>
             ) : (
-              <DropdownMenuItem asChild>
-                <form
-                  action={async () => {
-                    "use server";
-                    await signOut({ redirectTo: "/admin/login" });
-                  }}
-                >
-                  <button type="submit" className="flex w-full items-center gap-2">
-                    <LogOut className="h-4 w-4" />
-                    {vi.common.logout}
-                  </button>
-                </form>
-              </DropdownMenuItem>
+              <SignOutButton />
             )}
           </DropdownMenuContent>
         </DropdownMenu>
