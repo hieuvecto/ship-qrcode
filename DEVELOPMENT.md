@@ -37,6 +37,12 @@ Open your browser and visit:
 #### 🏠 Home Page
 http://localhost:3000
 
+**New!** The home page now includes a **demo QR code** you can scan with your phone:
+- Working QR code for boat #1 (Tàu ĐN-12345)
+- Step-by-step scanning instructions
+- Direct link button as alternative
+- No admin access needed to test!
+
 #### 👤 Admin Dashboard (No login required!)
 http://localhost:3000/admin
 
@@ -44,7 +50,7 @@ Features you can test:
 - View list of 50+ mock boats
 - Search boats by number or owner name
 - Pagination (20 boats per page)
-- Generate QR codes
+- Generate QR codes for any boat
 - Download QR codes as PNG
 
 #### 🚢 Boat Detail Page

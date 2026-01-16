@@ -50,9 +50,9 @@ npm run dev
 ```
 
 🎉 Done! Visit:
-- Home: http://localhost:3000
-- Admin Dashboard: http://localhost:3000/admin (no login needed)
-- Sample Boat: http://localhost:3000/boats/1
+- **Home**: http://localhost:3000 - Features a working demo QR code you can scan with your phone!
+- **Admin Dashboard**: http://localhost:3000/admin (no login needed)
+- **Sample Boat**: http://localhost:3000/boats/1
 
 See [DEVELOPMENT.md](./DEVELOPMENT.md) for detailed local development guide.
 

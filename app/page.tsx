@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Ship, QrCode, Shield } from "lucide-react";
+import { Ship, QrCode, Shield, ExternalLink } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 
 export default function Home() {
   return (
@@ -82,6 +83,81 @@ export default function Home() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Demo QR Code Section */}
+        <Card className="max-w-3xl mx-auto mt-16 bg-gradient-to-br from-blue-50 to-white">
+          <CardHeader className="text-center pb-4">
+            <CardTitle className="text-2xl">Thử nghiệm ngay</CardTitle>
+            <CardDescription className="text-base">
+              Quét mã QR bên dưới bằng camera điện thoại để xem thông tin mẫu của tàu cá
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+              {/* QR Code */}
+              <div className="flex flex-col items-center">
+                <div className="bg-white p-6 rounded-lg shadow-md">
+                  <QRCodeSVG
+                    value={`${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/boats/1`}
+                    size={200}
+                    level="H"
+                    includeMargin={true}
+                  />
+                </div>
+                <p className="mt-4 text-sm text-muted-foreground text-center">
+                  Tàu ĐN-12345 - Nguyễn Văn An
+                </p>
+              </div>
+
+              {/* Instructions */}
+              <div className="flex flex-col gap-4 max-w-sm">
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold text-sm">
+                    1
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium">Mở camera điện thoại</p>
+                    <p className="text-sm text-muted-foreground">
+                      Hoặc ứng dụng quét QR code
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold text-sm">
+                    2
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium">Quét mã QR</p>
+                    <p className="text-sm text-muted-foreground">
+                      Hướng camera vào mã QR bên trái
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold text-sm">
+                    3
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium">Xem thông tin</p>
+                    <p className="text-sm text-muted-foreground">
+                      Thông tin tàu hiển thị ngay
+                    </p>
+                  </div>
+                </div>
+
+                {/* Direct Link Button */}
+                <div className="mt-4 pt-4 border-t">
+                  <Button asChild className="w-full" variant="outline">
+                    <Link href="/boats/1">
+                      <ExternalLink className="mr-2 h-4 w-4" />
+                      Hoặc xem trực tiếp tại đây
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Instructions */}
         <Card className="max-w-2xl mx-auto mt-16">
