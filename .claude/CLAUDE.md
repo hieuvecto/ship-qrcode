@@ -1,0 +1,1 @@
+- Should update CLAUDE.md accordingly to reflect these changes. The update should be minimal.

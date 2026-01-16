@@ -71,6 +71,7 @@ Experience (UX) must support **Vietnamese** as the default language, English as 
 
 - **Language:** Vietnamese Interface as default.
 - **Access URL:** `/admin`
+- **Authentication:** Use NextAuth for admin login by Google OAuth.
 - **Boat List:** Display a paginated list of boats.
 - **Search:** Filter by `boat_number` or `owner_name`.
 - **QR Generator:**
