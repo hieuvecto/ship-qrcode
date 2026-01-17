@@ -1,6 +1,11 @@
 import { GoogleSpreadsheet } from "google-spreadsheet";
 import { JWT } from "google-auth-library";
 import { Boat } from "@/types/boat";
+import { logger } from "./logger";
+
+// Configuration: Header row index (1-based, default is 1)
+// If your sheet has headers in row 5, set GOOGLE_SHEET_HEADER_ROW=5 in .env
+const HEADER_ROW_INDEX = parseInt(process.env.GOOGLE_SHEET_HEADER_ROW || "1", 10);
 
 // Column mapping: English keys -> Vietnamese headers (from PDF schema)
 export const COLUMN_MAPPING = {
@@ -25,24 +30,49 @@ export const COLUMN_MAPPING = {
 
 // Initialize Google Sheets client
 export async function getGoogleSheetsClient() {
+  logger.sheets.connectionStart();
+
   const serviceAccountEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
   const sheetId = process.env.GOOGLE_SHEET_ID;
 
+  logger.debug("GoogleSheets", "Environment check", {
+    hasEmail: !!serviceAccountEmail,
+    hasPrivateKey: !!privateKey,
+    hasSheetId: !!sheetId,
+    sheetId: sheetId ? `${sheetId.substring(0, 10)}...` : "missing",
+  });
+
   if (!serviceAccountEmail || !privateKey || !sheetId) {
+    const missing = [];
+    if (!serviceAccountEmail) missing.push("GOOGLE_SERVICE_ACCOUNT_EMAIL");
+    if (!privateKey) missing.push("GOOGLE_PRIVATE_KEY");
+    if (!sheetId) missing.push("GOOGLE_SHEET_ID");
+
+    logger.error("GoogleSheets", `Missing environment variables: ${missing.join(", ")}`);
     throw new Error("Missing required Google Sheets environment variables");
   }
 
-  const serviceAccountAuth = new JWT({
-    email: serviceAccountEmail,
-    key: privateKey,
-    scopes: ["https://www.googleapis.com/auth/spreadsheets.readonly"],
-  });
+  try {
+    const serviceAccountAuth = new JWT({
+      email: serviceAccountEmail,
+      key: privateKey,
+      scopes: ["https://www.googleapis.com/auth/spreadsheets.readonly"],
+    });
 
-  const doc = new GoogleSpreadsheet(sheetId, serviceAccountAuth);
-  await doc.loadInfo();
+    const doc = new GoogleSpreadsheet(sheetId, serviceAccountAuth);
+    await doc.loadInfo();
 
-  return doc;
+    logger.debug("GoogleSheets", "Document loaded", {
+      title: doc.title,
+      sheetCount: doc.sheetCount,
+    });
+
+    return doc;
+  } catch (error) {
+    logger.sheets.connectionError(error);
+    throw error;
+  }
 }
 
 // Transform sheet row to Boat object
@@ -68,13 +98,35 @@ export function rowToBoat(row: any): Boat {
   };
 }
 
-// Get boats sheet
+// Get boats sheet with header row configuration
 export async function getBoatsSheet() {
   const doc = await getGoogleSheetsClient();
-  const sheet = doc.sheetsByTitle["Boats"];
+  const sheetName = process.env.GOOGLE_SHEET_NAME || "Boats";
+
+  logger.debug("GoogleSheets", `Looking for sheet: "${sheetName}"`);
+  logger.debug("GoogleSheets", `Available sheets: ${Object.keys(doc.sheetsByTitle).join(", ")}`);
+
+  const sheet = doc.sheetsByTitle[sheetName];
 
   if (!sheet) {
-    throw new Error("Sheet 'Boats' not found");
+    logger.error("GoogleSheets", `Sheet "${sheetName}" not found. Available: ${Object.keys(doc.sheetsByTitle).join(", ")}`);
+    throw new Error(`Sheet "${sheetName}" not found`);
+  }
+
+  logger.sheets.connectionSuccess(sheetName);
+
+  // CRITICAL: Set the header row index before loading rows
+  // This tells google-spreadsheet which row contains the headers
+  if (HEADER_ROW_INDEX !== 1) {
+    logger.info("GoogleSheets", `Setting header row to index ${HEADER_ROW_INDEX} (1-based row number)`);
+
+    // Load the sheet with the correct header row
+    await sheet.loadHeaderRow(HEADER_ROW_INDEX - 1); // API uses 0-based index
+
+    // Log the actual headers found
+    const headerValues = sheet.headerValues;
+    logger.sheets.headerInfo(headerValues);
+    logger.debug("GoogleSheets", `Total headers found: ${headerValues.length}`);
   }
 
   return sheet;

@@ -4,12 +4,20 @@ import { unstable_cache } from "next/cache";
 import { Boat, BoatListResponse } from "@/types/boat";
 import { getBoatsSheet, rowToBoat } from "@/lib/google-sheets";
 import { mockBoats } from "@/lib/mock-data";
+import { logger } from "@/lib/logger";
 
 // Cache duration: 60 seconds
 const CACHE_REVALIDATE = 60;
 
 // Check if we should use mock data (for local development)
 const USE_MOCK_DATA = process.env.USE_MOCK_DATA === "true";
+
+// Log configuration on startup
+if (USE_MOCK_DATA) {
+  logger.info("Boats", "Using MOCK DATA mode - Google Sheets will not be accessed");
+} else {
+  logger.info("Boats", "Using PRODUCTION mode - Data will be fetched from Google Sheets");
+}
 
 // Get single boat by ID
 export async function getBoatById(id: string): Promise<Boat | null> {
@@ -22,17 +30,24 @@ export async function getBoatById(id: string): Promise<Boat | null> {
   return unstable_cache(
     async () => {
       try {
+        logger.debug("Boats", `Fetching boat by ID: ${id}`);
+
         const sheet = await getBoatsSheet();
+
+        logger.sheets.loadingRows(sheet.title, parseInt(process.env.GOOGLE_SHEET_HEADER_ROW || "1", 10));
         const rows = await sheet.getRows();
+        logger.sheets.rowsLoaded(sheet.title, rows.length);
 
         const row = rows.find((r) => r.get("ID") === id);
         if (!row) {
+          logger.warn("Boats", `Boat with ID "${id}" not found`);
           return null;
         }
 
+        logger.info("Boats", `Found boat: ID=${id}`);
         return rowToBoat(row);
       } catch (error) {
-        console.error("Error fetching boat by ID:", error);
+        logger.error("Boats", `Error fetching boat by ID: ${id}`, error);
         throw new Error("Failed to fetch boat");
       }
     },
@@ -86,20 +101,30 @@ export async function getBoats(
   return unstable_cache(
     async () => {
       try {
+        logger.debug("Boats", `Fetching boats: page=${page}, limit=${limit}, search="${search || "none"}"`);
+
         const sheet = await getBoatsSheet();
+
+        logger.sheets.loadingRows(sheet.title, parseInt(process.env.GOOGLE_SHEET_HEADER_ROW || "1", 10));
         const rows = await sheet.getRows();
+        logger.sheets.rowsLoaded(sheet.title, rows.length);
 
         // Convert all rows to boats
         let boats: Boat[] = rows.map((row) => rowToBoat(row));
+        logger.debug("Boats", `Converted ${boats.length} rows to boat objects`);
 
         // Apply search filter
         if (search && search.trim()) {
           const searchLower = search.toLowerCase().trim();
+          logger.sheets.searchStart(search);
+
           boats = boats.filter(
             (boat) =>
               boat.boat_number.toLowerCase().includes(searchLower) ||
               boat.owner_name.toLowerCase().includes(searchLower)
           );
+
+          logger.sheets.searchResults(search, boats.length);
         }
 
         const total = boats.length;
@@ -110,6 +135,8 @@ export async function getBoats(
         const end = start + limit;
         const paginatedBoats = boats.slice(start, end);
 
+        logger.info("Boats", `Returning ${paginatedBoats.length} boats (page ${page}/${totalPages}, total: ${total})`);
+
         return {
           boats: paginatedBoats,
           total,
@@ -118,7 +145,7 @@ export async function getBoats(
           totalPages,
         };
       } catch (error) {
-        console.error("Error fetching boats:", error);
+        logger.error("Boats", "Error fetching boats", error);
         throw new Error("Failed to fetch boats");
       }
     },
@@ -140,11 +167,18 @@ export async function getTotalBoatCount(): Promise<number> {
   return unstable_cache(
     async () => {
       try {
+        logger.debug("Boats", "Fetching total boat count");
+
         const sheet = await getBoatsSheet();
+
+        logger.sheets.loadingRows(sheet.title, parseInt(process.env.GOOGLE_SHEET_HEADER_ROW || "1", 10));
         const rows = await sheet.getRows();
+        logger.sheets.rowsLoaded(sheet.title, rows.length);
+
+        logger.info("Boats", `Total boat count: ${rows.length}`);
         return rows.length;
       } catch (error) {
-        console.error("Error fetching boat count:", error);
+        logger.error("Boats", "Error fetching boat count", error);
         return 0;
       }
     },
