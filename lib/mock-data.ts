@@ -1,386 +1,222 @@
 import { Boat } from "@/types/boat";
 
-// Mock boat data for local development
-// Updated to match actual Google Sheet schema from PDF
-export const mockBoats: Boat[] = [
-  {
-    id: "1",
-    serial_number: "1",
-    district: "Sơn Trà",
-    boat_number: "ĐNa-90006-TS",
-    registration_date: "03/03/2025",
-    boat_group: "Câu Rê",
-    main_job: "Đánh bắt cá ngừ",
-    side_job: "Đánh bắt cá mực",
-    boat_members: "8",
-    owner_name: "Trần Văn Dàng",
-    citizen_id: "49083005743",
-    phone: "347389879",
-    address: "Tổ 68, Phường Sơn Trà, Đà Nẵng",
-    inspection_number: "027/2025",
-    inspection_expiry_date: "03/03/2026",
-    boat_length: "16.90",
-    total_power: "700",
-  },
-  {
-    id: "2",
-    serial_number: "2",
-    district: "Thanh Khê",
-    boat_number: "ĐNa-90009-TS",
-    registration_date: "19/06/2025",
-    boat_group: "Rê 7",
-    main_job: "Đánh bắt tôm hùm",
-    side_job: "Đánh bắt cá",
-    boat_members: "7",
-    owner_name: "Trần Tiến Thanh",
-    citizen_id: "048068005936",
-    phone: "0974237618",
-    address: "Tổ 45, Phường Thanh Khê, Đà Nẵng",
-    inspection_number: "90009/ĐKTC",
-    inspection_expiry_date: "19/06/2026",
-    boat_length: "18.60",
-    total_power: "294",
-  },
-  {
-    id: "3",
-    serial_number: "3",
-    district: "Thanh Khê",
-    boat_number: "ĐNa-90011-TS",
-    registration_date: "29/12/2020",
-    boat_group: "Công suất từ 400cv - nhỏ hơn 1000cv",
-    main_job: "Đánh bắt cá cơm",
-    side_job: "Rê",
-    boat_members: "10",
-    owner_name: "Phạm Văn Tài",
-    citizen_id: "049074007150",
-    phone: "0935790914",
-    address: "Tổ 37, Phường Thanh Khê, Đà Nẵng",
-    inspection_number: "90011/ĐNa",
-    inspection_expiry_date: "06/08/2024",
-    boat_length: "18.20",
-    total_power: "865",
-  },
-  {
-    id: "4",
-    serial_number: "4",
-    district: "Liên Chiểu",
-    boat_number: "ĐN-45678",
-    registration_date: "05/04/2024",
-    boat_group: "Rê",
-    main_job: "Đánh bắt ghẹ",
-    side_job: "Không",
-    boat_members: "7",
-    owner_name: "Phạm Văn Đức",
-    citizen_id: "201234570",
-    phone: "0905456789",
-    address: "234 Đường Nguyễn Hữu Thọ, Quận Liên Chiểu, Đà Nẵng",
-    inspection_number: "045678/ĐN",
-    inspection_expiry_date: "05/04/2025",
-    boat_length: "14.50",
-    total_power: "450",
-  },
-  {
-    id: "5",
-    serial_number: "5",
-    district: "Sơn Trà",
-    boat_number: "ĐN-56789",
-    registration_date: "15/05/2024",
-    boat_group: "Câu",
-    main_job: "Đánh bắt cá ngừ đại dương",
-    side_job: "Đánh bắt cá kiếm",
-    boat_members: "12",
-    owner_name: "Nguyễn Thị Hoa",
-    citizen_id: "201234571",
-    phone: "0905567890",
-    address: "567 Đường Ngô Quyền, Quận Sơn Trà, Đà Nẵng",
-    inspection_number: "056789/ĐN",
-    inspection_expiry_date: "15/05/2025",
-    boat_length: "22.00",
-    total_power: "1200",
-  },
-  {
-    id: "6",
-    serial_number: "6",
-    district: "Ngũ Hành Sơn",
-    boat_number: "ĐN-67890",
-    registration_date: "20/06/2024",
-    boat_group: "Lưới kéo",
-    main_job: "Đánh bắt cá tạp",
-    side_job: "Đánh bắt tôm",
-    boat_members: "6",
-    owner_name: "Lê Văn Em",
-    citizen_id: "201234572",
-    phone: "0905678901",
-    address: "890 Đường Điện Biên Phủ, Quận Ngũ Hành Sơn, Đà Nẵng",
-    inspection_number: "067890/ĐN",
-    inspection_expiry_date: "20/06/2025",
-    boat_length: "15.80",
-    total_power: "520",
-  },
-  {
-    id: "7",
-    serial_number: "7",
-    district: "Hải Châu",
-    boat_number: "ĐN-78901",
-    registration_date: "10/07/2024",
-    boat_group: "Rê 5",
-    main_job: "Đánh bắt mực",
-    side_job: "Đánh bắt cá cơm",
-    boat_members: "5",
-    owner_name: "Trần Văn Phúc",
-    citizen_id: "201234573",
-    phone: "0905789012",
-    address: "123 Đường Hùng Vương, Quận Hải Châu, Đà Nẵng",
-    inspection_number: "078901/ĐN",
-    inspection_expiry_date: "10/07/2025",
-    boat_length: "12.40",
-    total_power: "350",
-  },
-  {
-    id: "8",
-    serial_number: "8",
-    district: "Sơn Trà",
-    boat_number: "ĐN-89012",
-    registration_date: "25/08/2024",
-    boat_group: "Câu Rê",
-    main_job: "Đánh bắt cá ngừ",
-    side_job: "Đánh bắt cá bè",
-    boat_members: "9",
-    owner_name: "Nguyễn Văn Giang",
-    citizen_id: "201234574",
-    phone: "0905890123",
-    address: "456 Đường Lê Duẩn, Quận Sơn Trà, Đà Nẵng",
-    inspection_number: "089012/ĐN",
-    inspection_expiry_date: "25/08/2025",
-    boat_length: "17.20",
-    total_power: "680",
-  },
-  {
-    id: "9",
-    serial_number: "9",
-    district: "Liên Chiểu",
-    boat_number: "ĐN-90123",
-    registration_date: "05/09/2024",
-    boat_group: "Công suất từ 90cv - nhỏ hơn 400cv",
-    main_job: "Đánh bắt cá tạp ven biển",
-    side_job: "Không",
-    boat_members: "4",
-    owner_name: "Phạm Thị Hạnh",
-    citizen_id: "201234575",
-    phone: "0905901234",
-    address: "789 Đường Tôn Đức Thắng, Quận Liên Chiểu, Đà Nẵng",
-    inspection_number: "090123/ĐN",
-    inspection_expiry_date: "05/09/2025",
-    boat_length: "10.50",
-    total_power: "280",
-  },
-  {
-    id: "10",
-    serial_number: "10",
-    district: "Ngũ Hành Sơn",
-    boat_number: "ĐN-10234",
-    registration_date: "15/10/2024",
-    boat_group: "Rê 10",
-    main_job: "Đánh bắt tôm hùm",
-    side_job: "Đánh bắt cá hồng",
-    boat_members: "8",
-    owner_name: "Lê Thị Xuân",
-    citizen_id: "201234576",
-    phone: "0906012345",
-    address: "321 Đường Lê Lợi, Quận Ngũ Hành Sơn, Đà Nẵng",
-    inspection_number: "010234/ĐN",
-    inspection_expiry_date: "15/10/2025",
-    boat_length: "19.00",
-    total_power: "750",
-  },
-  {
-    id: "11",
-    serial_number: "11",
-    district: "Sơn Trà",
-    boat_number: "ĐN-11345",
-    registration_date: "20/11/2023",
-    boat_group: "Câu vồng",
-    main_job: "Đánh bắt cá ngừ vây xanh",
-    side_job: "Đánh bắt cá cờ",
-    boat_members: "11",
-    owner_name: "Trần Văn Khánh",
-    citizen_id: "201234577",
-    phone: "0906123456",
-    address: "654 Đường Phan Châu Trinh, Quận Sơn Trà, Đà Nẵng",
-    inspection_number: "011345/ĐN",
-    inspection_expiry_date: "20/11/2024",
-    boat_length: "20.50",
-    total_power: "980",
-  },
-  {
-    id: "12",
-    serial_number: "12",
-    district: "Hải Châu",
-    boat_number: "ĐN-12456",
-    registration_date: "05/12/2023",
-    boat_group: "Rê",
-    main_job: "Đánh bắt cá cơm",
-    side_job: "Đánh bắt cá trích",
-    boat_members: "6",
-    owner_name: "Nguyễn Văn Long",
-    citizen_id: "201234578",
-    phone: "0906234567",
-    address: "987 Đường Trần Phú, Quận Hải Châu, Đà Nẵng",
-    inspection_number: "012456/ĐN",
-    inspection_expiry_date: "05/12/2024",
-    boat_length: "13.20",
-    total_power: "420",
-  },
-  {
-    id: "13",
-    serial_number: "13",
-    district: "Thanh Khê",
-    boat_number: "ĐN-13567",
-    registration_date: "10/01/2024",
-    boat_group: "Lưới rê",
-    main_job: "Đánh bắt cá trích",
-    side_job: "Đánh bắt cá cơm",
-    boat_members: "7",
-    owner_name: "Phạm Văn Minh",
-    citizen_id: "201234579",
-    phone: "0906345678",
-    address: "147 Đường Lý Thường Kiệt, Quận Thanh Khê, Đà Nẵng",
-    inspection_number: "013567/ĐN",
-    inspection_expiry_date: "10/01/2025",
-    boat_length: "14.80",
-    total_power: "480",
-  },
-  {
-    id: "14",
-    serial_number: "14",
-    district: "Liên Chiểu",
-    boat_number: "ĐN-14678",
-    registration_date: "20/02/2024",
-    boat_group: "Câu",
-    main_job: "Đánh bắt cá hồng",
-    side_job: "Đánh bắt mực",
-    boat_members: "5",
-    owner_name: "Lê Văn Nam",
-    citizen_id: "201234580",
-    phone: "0906456789",
-    address: "258 Đường Nguyễn Tri Phương, Quận Liên Chiểu, Đà Nẵng",
-    inspection_number: "014678/ĐN",
-    inspection_expiry_date: "20/02/2025",
-    boat_length: "11.90",
-    total_power: "380",
-  },
-  {
-    id: "15",
-    serial_number: "15",
-    district: "Ngũ Hành Sơn",
-    boat_number: "ĐN-15789",
-    registration_date: "15/03/2024",
-    boat_group: "Rê 8",
-    main_job: "Đánh bắt cá ngừ",
-    side_job: "Đánh bắt cá bơn",
-    boat_members: "8",
-    owner_name: "Trần Thị Oanh",
-    citizen_id: "201234581",
-    phone: "0906567890",
-    address: "369 Đường Hoàng Diệu, Quận Ngũ Hành Sơn, Đà Nẵng",
-    inspection_number: "015789/ĐN",
-    inspection_expiry_date: "15/03/2025",
-    boat_length: "16.50",
-    total_power: "620",
-  },
-  {
-    id: "16",
-    serial_number: "16",
-    district: "Sơn Trà",
-    boat_number: "ĐN-16890",
-    registration_date: "25/04/2024",
-    boat_group: "Câu Rê",
-    main_job: "Đánh bắt cá ngừ đại dương",
-    side_job: "Đánh bắt cá nhám",
-    boat_members: "10",
-    owner_name: "Nguyễn Văn Phát",
-    citizen_id: "201234582",
-    phone: "0906678901",
-    address: "741 Đường Nguyễn Văn Linh, Quận Sơn Trà, Đà Nẵng",
-    inspection_number: "016890/ĐN",
-    inspection_expiry_date: "25/04/2025",
-    boat_length: "21.30",
-    total_power: "1100",
-  },
-  {
-    id: "17",
-    serial_number: "17",
-    district: "Hải Châu",
-    boat_number: "ĐN-17901",
-    registration_date: "10/05/2024",
-    boat_group: "Công suất từ 90cv - nhỏ hơn 400cv",
-    main_job: "Đánh bắt cá tạp",
-    side_job: "Không",
-    boat_members: "4",
-    owner_name: "Phạm Văn Quang",
-    citizen_id: "201234583",
-    phone: "0906789012",
-    address: "852 Đường Hải Phòng, Quận Hải Châu, Đà Nẵng",
-    inspection_number: "017901/ĐN",
-    inspection_expiry_date: "10/05/2025",
-    boat_length: "9.80",
-    total_power: "250",
-  },
-  {
-    id: "18",
-    serial_number: "18",
-    district: "Thanh Khê",
-    boat_number: "ĐN-18012",
-    registration_date: "20/06/2024",
-    boat_group: "Rê 6",
-    main_job: "Đánh bắt cá cơm",
-    side_job: "Đánh bắt cá trích",
-    boat_members: "6",
-    owner_name: "Lê Thị Rô",
-    citizen_id: "201234584",
-    phone: "0906890123",
-    address: "963 Đường Ông Ích Khiêm, Quận Thanh Khê, Đà Nẵng",
-    inspection_number: "018012/ĐN",
-    inspection_expiry_date: "20/06/2025",
-    boat_length: "13.60",
-    total_power: "440",
-  },
-  {
-    id: "19",
-    serial_number: "19",
-    district: "Liên Chiểu",
-    boat_number: "ĐN-19123",
-    registration_date: "05/07/2024",
-    boat_group: "Lưới kéo",
-    main_job: "Đánh bắt tôm",
-    side_job: "Đánh bắt cá tạp",
-    boat_members: "7",
-    owner_name: "Trần Văn Sơn",
-    citizen_id: "201234585",
-    phone: "0906901234",
-    address: "147 Đường Núi Thành, Quận Liên Chiểu, Đà Nẵng",
-    inspection_number: "019123/ĐN",
-    inspection_expiry_date: "05/07/2025",
-    boat_length: "15.20",
-    total_power: "550",
-  },
-  {
-    id: "20",
-    serial_number: "20",
-    district: "Ngũ Hành Sơn",
-    boat_number: "ĐN-20000",
-    registration_date: "15/08/2024",
-    boat_group: "Câu",
-    main_job: "Đánh bắt cá hồng",
-    side_job: "Đánh bắt ghẹ",
-    boat_members: "5",
-    owner_name: "Huỳnh Thị Cẩm",
-    citizen_id: "201234586",
-    phone: "0907012345",
-    address: "258 Đường Nguyễn Tất Thành, Quận Ngũ Hành Sơn, Đà Nẵng",
-    inspection_number: "020000/ĐN",
-    inspection_expiry_date: "15/08/2025",
-    boat_length: "12.10",
-    total_power: "390",
-  },
+// Configuration: Number of mock boats to generate
+const MOCK_BOAT_COUNT = 50;
+
+// Data pools for realistic Vietnamese boat data
+const DISTRICTS = ["Sơn Trà", "Thanh Khê", "Ngũ Hành Sơn", "Liên Chiểu", "Hải Châu"];
+
+const BOAT_GROUPS = [
+  "Câu Rê",
+  "Rê",
+  "Rê 5",
+  "Rê 6",
+  "Rê 7",
+  "Rê 8",
+  "Rê 10",
+  "Câu",
+  "Câu vồng",
+  "Lưới kéo",
+  "Lưới rê",
+  "Công suất từ 90cv - nhỏ hơn 400cv",
+  "Công suất từ 400cv - nhỏ hơn 1000cv",
+  "Công suất từ 1000cv trở lên",
 ];
+
+const MAIN_JOBS = [
+  "Đánh bắt cá ngừ",
+  "Đánh bắt cá ngừ đại dương",
+  "Đánh bắt cá ngừ vây xanh",
+  "Đánh bắt tôm hùm",
+  "Đánh bắt cá cơm",
+  "Đánh bắt cá trích",
+  "Đánh bắt mực",
+  "Đánh bắt ghẹ",
+  "Đánh bắt cá tạp",
+  "Đánh bắt cá tạp ven biển",
+  "Đánh bắt cá hồng",
+  "Đánh bắt tôm",
+];
+
+const SIDE_JOBS = [
+  "Đánh bắt cá mực",
+  "Đánh bắt cá",
+  "Đánh bắt cá cơm",
+  "Đánh bắt cá trích",
+  "Đánh bắt cá bè",
+  "Đánh bắt cá kiếm",
+  "Đánh bắt cá nhám",
+  "Đánh bắt cá cờ",
+  "Đánh bắt cá bơn",
+  "Đánh bắt mực",
+  "Đánh bắt ghẹ",
+  "Đánh bắt tôm",
+  "Đánh bắt cá tạp",
+  "Rê",
+  "Không",
+];
+
+const FAMILY_NAMES = ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Phan", "Vũ", "Võ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý"];
+
+const MIDDLE_NAMES = ["Văn", "Thị", "Minh", "Thanh", "Hữu", "Đức", "Quang", "Anh", "Công", "Thành", "Tấn", "Xuân", "Tiến", "Hoài"];
+
+const GIVEN_NAMES = [
+  "An", "Bình", "Cường", "Đức", "Em", "Phúc", "Giang", "Hạnh", "Xuân", "Khánh",
+  "Long", "Minh", "Nam", "Oanh", "Phát", "Quang", "Rô", "Sơn", "Cẩm", "Dàng",
+  "Thanh", "Tài", "Hoa", "Hùng", "Kiên", "Linh", "Mai", "Nga", "Oanh", "Phương",
+];
+
+const STREETS = [
+  "Võ Nguyên Giáp", "Trường Sa", "Hoàng Sa", "Nguyễn Hữu Thọ", "Ngô Quyền",
+  "Điện Biên Phủ", "Hùng Vương", "Lê Duẩn", "Tôn Đức Thắng", "Lê Lợi",
+  "Phan Châu Trinh", "Trần Phú", "Lý Thường Kiệt", "Nguyễn Tri Phương", "Hoàng Diệu",
+  "Nguyễn Văn Linh", "Hải Phòng", "Ông Ích Khiêm", "Núi Thành", "Nguyễn Tất Thành",
+];
+
+// Utility functions
+function randomItem<T>(array: T[]): T {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+function randomInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function formatDate(year: number, month: number, day: number): string {
+  return `${day.toString().padStart(2, "0")}/${month.toString().padStart(2, "0")}/${year}`;
+}
+
+function generateRandomDate(startYear: number, endYear: number): string {
+  const year = randomInt(startYear, endYear);
+  const month = randomInt(1, 12);
+  const day = randomInt(1, 28); // Simplified to avoid month/day validation
+  return formatDate(year, month, day);
+}
+
+function generateVietnameseName(): string {
+  const familyName = randomItem(FAMILY_NAMES);
+  const middleName = randomItem(MIDDLE_NAMES);
+  const givenName = randomItem(GIVEN_NAMES);
+  return `${familyName} ${middleName} ${givenName}`;
+}
+
+function generateBoatNumber(id: number): string {
+  // Mix of ĐNa-XXXXX-TS and ĐN-XXXXX formats
+  const useNewFormat = Math.random() > 0.3;
+  const baseNumber = 90000 + id;
+
+  if (useNewFormat) {
+    return `ĐNa-${baseNumber}-TS`;
+  } else {
+    return `ĐN-${baseNumber.toString().slice(-5)}`;
+  }
+}
+
+function generateInspectionNumber(id: number): string {
+  const formats = [
+    `${String(id).padStart(6, "0")}/ĐN`,
+    `${90000 + id}/ĐKTC`,
+    `${90000 + id}/ĐNa`,
+    `${String(id).padStart(3, "0")}/${new Date().getFullYear()}`,
+  ];
+  return randomItem(formats);
+}
+
+function generateAddress(district: string): string {
+  const streetNumber = randomInt(1, 999);
+  const street = randomItem(STREETS);
+  const addressType = Math.random() > 0.5 ? "Đường" : "Tổ";
+
+  if (addressType === "Tổ") {
+    return `Tổ ${randomInt(1, 99)}, Phường ${district}, Đà Nẵng`;
+  } else {
+    return `${streetNumber} Đường ${street}, Quận ${district}, Đà Nẵng`;
+  }
+}
+
+function generatePhone(): string {
+  const prefixes = ["090", "091", "093", "094", "097", "098", "032", "033", "034", "035", "036", "037", "038", "039"];
+  const prefix = randomItem(prefixes);
+  const suffix = randomInt(1000000, 9999999);
+  return `${prefix}${suffix}`;
+}
+
+function generateCitizenId(): string {
+  // Generate realistic Vietnamese citizen ID
+  const prefix = randomItem(["048", "049", "201", "301"]);
+  const middle = randomInt(100000, 999999);
+  const suffix = randomInt(1000, 9999);
+  return `${prefix}${middle}${suffix}`;
+}
+
+function addYearToDate(dateStr: string, years: number): string {
+  const [day, month, year] = dateStr.split("/").map(Number);
+  return formatDate(year + years, month, day);
+}
+
+// Main generator function
+function generateBoat(id: number): Boat {
+  const district = randomItem(DISTRICTS);
+  const registrationDate = generateRandomDate(2020, 2025);
+  const boatGroup = randomItem(BOAT_GROUPS);
+
+  // Generate crew size based on boat group
+  let crewSize: number;
+  if (boatGroup.includes("90cv")) {
+    crewSize = randomInt(3, 5);
+  } else if (boatGroup.includes("400cv")) {
+    crewSize = randomInt(6, 10);
+  } else if (boatGroup.includes("1000cv")) {
+    crewSize = randomInt(10, 15);
+  } else {
+    crewSize = randomInt(4, 12);
+  }
+
+  // Generate boat specs based on group
+  let boatLength: number;
+  let totalPower: number;
+
+  if (boatGroup.includes("90cv - nhỏ hơn 400cv")) {
+    boatLength = randomInt(80, 140) / 10; // 8.0 - 14.0m
+    totalPower = randomInt(90, 390);
+  } else if (boatGroup.includes("400cv - nhỏ hơn 1000cv")) {
+    boatLength = randomInt(140, 200) / 10; // 14.0 - 20.0m
+    totalPower = randomInt(400, 990);
+  } else if (boatGroup.includes("1000cv trở lên")) {
+    boatLength = randomInt(200, 300) / 10; // 20.0 - 30.0m
+    totalPower = randomInt(1000, 2000);
+  } else {
+    boatLength = randomInt(100, 250) / 10; // 10.0 - 25.0m
+    totalPower = randomInt(250, 1200);
+  }
+
+  return {
+    id: id.toString(),
+    serial_number: id.toString(),
+    district,
+    boat_number: generateBoatNumber(id),
+    registration_date: registrationDate,
+    boat_group: boatGroup,
+    main_job: randomItem(MAIN_JOBS),
+    side_job: randomItem(SIDE_JOBS),
+    boat_members: crewSize.toString(),
+    owner_name: generateVietnameseName(),
+    citizen_id: generateCitizenId(),
+    phone: generatePhone(),
+    address: generateAddress(district),
+    inspection_number: generateInspectionNumber(id),
+    inspection_expiry_date: addYearToDate(registrationDate, randomInt(1, 3)),
+    boat_length: boatLength.toFixed(2),
+    total_power: totalPower.toString(),
+  };
+}
+
+// Generate mock boats
+export const mockBoats: Boat[] = Array.from({ length: MOCK_BOAT_COUNT }, (_, i) => generateBoat(i + 1));
+
+// Export configuration for documentation
+export const MOCK_DATA_CONFIG = {
+  count: MOCK_BOAT_COUNT,
+  districts: DISTRICTS,
+  boatGroups: BOAT_GROUPS,
+};
