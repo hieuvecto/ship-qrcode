@@ -21,7 +21,7 @@ QR Code Tàu Cá Đà Nẵng - A Next.js web application to manage ~5,000 fishin
 - **Styling:** TailwindCSS 4 + Shadcn UI
 - **Database:** Google Sheets (via Google Sheets API)
 - **QR Generation:** qrcode.react
-- **Authentication:** NextAuth v5 (with Google OAuth)
+- **Authentication:** NextAuth v4 (with Google OAuth)
 - **Testing:** Jest + React Testing Library
 - **Deployment:** Vercel
 
@@ -65,7 +65,11 @@ locales/
 ├── vi.ts                # Vietnamese translations
 └── en.ts                # English translations
 
+database/
+└── KT_TAUTHUYEN_sheet.pdf  # Schema reference document
+
 __tests__/               # Jest tests
+proxy.ts                 # Auth middleware (Next.js 16 proxy)
 ```
 
 ## Key Requirements
@@ -87,7 +91,7 @@ npm run dev
 ```
 
 This enables:
-- `USE_MOCK_DATA=true` - Uses 50+ mock boats from `lib/mock-data.ts`
+- `USE_MOCK_DATA=true` - Uses 20 mock boats from `lib/mock-data.ts`
 - `SKIP_AUTH=true` - Bypasses authentication, direct admin access
 - Admin shows "DEV MODE" badge
 
@@ -108,19 +112,33 @@ This enables:
 
 ## Google Sheets Data Structure
 
-Sheet name: `Boats` with columns (Vietnamese headers):
-- `ID` - Unique boat identifier
-- `Quận/Huyện` - District
-- `Số đăng ký` - Registration number
-- `Ngày đăng ký` - Registration date
-- `Loại tàu` - Boat type
-- `Nghề chính` - Main job
-- `Nghề phụ` - Side job
-- `Số thuyền viên` - Number of crew members
-- `Tên chủ tàu` - Owner name
-- `CCCD/CMND` - Citizen ID
-- `Địa chỉ` - Address
-- `Số điện thoại` - Phone number
+Sheet name: `Boats` with columns (Vietnamese headers from PDF schema):
+
+**Schema Reference:** `database/KT_TAUTHUYEN_sheet.pdf`
+
+### Column Mapping (Code → Vietnamese Header)
+- `id` → "ID" - Auto-generated unique identifier for QR codes
+- `serial_number` → "Số TT" (Column 3) - Serial number
+- `district` → "Quận/huyện" (Column 4) - District
+- `boat_number` → "Số ĐK" (Column 5) - Registration number
+- `registration_date` → "Ngày ĐK" (Column 6) - Registration date (dd/mm/yyyy)
+- `boat_group` → "Nhóm tàu" (Column 10) - Boat group/classification
+- `main_job` → "Nghề chính" (Column 11) - Main fishing job
+- `side_job` → "Nghề phụ" (Column 12) - Side fishing job
+- `boat_members` → "Số thuyền viên" (Column 13) - Number of crew members
+- `owner_name` → "Chủ phương tiện" (Column 14) - Owner name
+- `citizen_id` → "Số CMND" (Column 15) - Citizen ID number
+- `phone` → "Điện thoại" (Column 17) - Phone number
+- `address` → "Địa chỉ" (Column 18) - Address
+- `inspection_number` → "Số sổ đăng kiểm/Sổ QLKT" (Column 23) - Inspection registration number
+- `inspection_expiry_date` → "Ngày hết hạn đăng kiểm" (Column 26) - Inspection expiry date (dd/mm/yyyy)
+- `boat_length` → "Lmax (m)" (Column 37) - Maximum boat length in meters
+- `total_power` → "Tổng công suất" (Column 37) - Total engine power in CV
+
+### Example Boat Groups
+- "Câu Rê" - Hook and gillnet fishing
+- "Rê 7" - Gillnet fishing type 7
+- "Công suất từ 400cv - nhỏ hơn 1000cv" - Power classification (400-1000 CV)
 
 ## Features
 

@@ -19,7 +19,7 @@ cp .env.local.development .env.local
 
 This creates a `.env.local` file with:
 ```env
-USE_MOCK_DATA=true  # Use 50+ mock boats instead of Google Sheets
+USE_MOCK_DATA=true  # Use 20 mock boats instead of Google Sheets
 SKIP_AUTH=true      # Bypass authentication
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
@@ -38,7 +38,7 @@ Open your browser and visit:
 http://localhost:3000
 
 **New!** The home page now includes a **demo QR code** you can scan with your phone:
-- Working QR code for boat #1 (Tàu ĐN-12345)
+- Working QR code for boat #1 (Tàu ĐNa-90006-TS)
 - Step-by-step scanning instructions
 - Direct link button as alternative
 - No admin access needed to test!
@@ -47,7 +47,7 @@ http://localhost:3000
 http://localhost:3000/admin
 
 Features you can test:
-- View list of 50+ mock boats
+- View list of 20 mock boats
 - Search boats by number or owner name
 - Pagination (20 boats per page)
 - Generate QR codes for any boat
@@ -56,7 +56,7 @@ Features you can test:
 #### 🚢 Boat Detail Page
 http://localhost:3000/boats/1
 
-Try different IDs: `/boats/2`, `/boats/3`, etc. (up to 50)
+Try different IDs: `/boats/2`, `/boats/3`, etc. (up to 20)
 
 ---
 
@@ -65,21 +65,23 @@ Try different IDs: `/boats/2`, `/boats/3`, etc. (up to 50)
 ### What's Included
 
 The mock data (`lib/mock-data.ts`) includes:
-- **50+ sample boats** with realistic Vietnamese data
-- Multiple districts: Sơn Trà, Ngũ Hành Sơn, Liên Chiểu, Hải Châu
-- Various boat types: Vỏ gỗ, Vỏ thép, Vỏ composite
-- Different fishing jobs: Cá ngừ, Tôm hùm, Mực, Ghẹ, etc.
+- **20 sample boats** with realistic Vietnamese data matching the actual PDF schema
+- Multiple districts: Sơn Trà, Thanh Khê, Ngũ Hành Sơn, Liên Chiểu, Hải Châu
+- Boat groups: "Câu Rê", "Rê 7", "Công suất từ 400cv - nhỏ hơn 1000cv", etc.
+- Different fishing jobs: Cá ngừ, Tôm hùm, Mực, Ghẹ, Cá cơm, etc.
 - Complete owner information with addresses and phone numbers
+- Inspection details with registration numbers and expiry dates
+- Technical specifications: boat length (9.80-22.00m) and total power (250-1200 CV)
 
 ### Sample Boats
 
-| ID | Boat Number | Owner Name | District |
-|----|-------------|------------|----------|
-| 1  | ĐN-12345    | Nguyễn Văn An | Sơn Trà |
-| 2  | ĐN-23456    | Trần Thị Bình | Ngũ Hành Sơn |
-| 3  | ĐN-34567    | Lê Văn Cường | Sơn Trà |
-| ... | ... | ... | ... |
-| 50 | ĐN-20000 | Huỳnh Thị Cẩm | Hải Châu |
+| ID | Boat Number | Owner Name | District | Boat Group | Length | Power |
+|----|-------------|------------|----------|------------|--------|-------|
+| 1  | ĐNa-90006-TS | Trần Văn Dàng | Sơn Trà | Câu Rê | 16.90m | 700 CV |
+| 2  | ĐNa-90009-TS | Trần Tiến Thanh | Thanh Khê | Rê 7 | 18.60m | 294 CV |
+| 3  | ĐNa-90011-TS | Phạm Văn Tài | Thanh Khê | Công suất từ 400cv - nhỏ hơn 1000cv | 18.20m | 865 CV |
+| ... | ... | ... | ... | ... | ... | ... |
+| 20 | ĐN-20000 | Huỳnh Thị Cẩm | Ngũ Hành Sơn | Câu | 12.10m | 390 CV |
 
 ---
 
@@ -214,20 +216,33 @@ To add more boats, edit `lib/mock-data.ts`:
 
 ```typescript
 mockBoats.push({
-  id: "51",
+  id: "21",
+  serial_number: "21",
   district: "Sơn Trà",
   boat_number: "ĐN-51000",
   registration_date: "20/01/2025",
-  boat_type: "Tàu cá vỏ thép",
+  boat_group: "Câu Rê",
   main_job: "Đánh bắt cá ngừ",
   side_job: "Đánh bắt mực",
   boat_members: "8",
   owner_name: "Nguyễn Văn Test",
   citizen_id: "201234599",
-  address: "123 Test Street, Đà Nẵng",
   phone: "0905123456",
+  address: "123 Test Street, Đà Nẵng",
+  inspection_number: "051000/ĐN",
+  inspection_expiry_date: "20/01/2026",
+  boat_length: "17.50",
+  total_power: "720",
 });
 ```
+
+**Note:** The schema now includes:
+- `serial_number` - Serial number from sheet
+- `boat_group` - Boat classification (renamed from `boat_type`)
+- `inspection_number` - Inspection registration number
+- `inspection_expiry_date` - Inspection expiry date
+- `boat_length` - Maximum length in meters
+- `total_power` - Total engine power in CV
 
 ---
 

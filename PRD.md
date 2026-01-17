@@ -41,22 +41,38 @@ Experience (UX) must support **Vietnamese** as the default language, English as 
 ## 5. Data Structure (Google Sheet)
 
 - **Sheet Name:** `Boats`
-- **Columns** (Keys can be English for code clarity, but content is
-  Vietnamese):
-  - `id` (Auto-increment integer - **Critical** for permalinks)
-  - `district` (Quận/Huyện)
-  - `boat_number` (Boat Registration Number - e.g., "DNA-12345")
-  - `registration_date` (Date of Registration)
-  - `boat_type` (Type of Boat)
-  - `main_job` (Main Job/Purpose)
-  - `side_job` (Side Job/Purpose)
-  - `boat_members` (Number of Crew)
-  - `owner_name` (Owner's Name)
-  - `citizen_id` (Owner's Citizen ID)
-  - `address` (Owner's Address)
-  - `phone` (Owner's Phone Number)
-  - Additional info, use header names in Vietnamese as needed.
-- Plan to create a mapping function to convert between English keys in code and Vietnamese headers in Sheets, as well as its exact cell position for headers.
+- **Schema Reference:** `database/KT_TAUTHUYEN_sheet.pdf` (actual production schema)
+- **Columns** (English keys in code → Vietnamese headers in Sheet):
+
+### Registration Information
+  - `id` (Auto-generated ID - **Critical** for permalinks and QR codes)
+  - `serial_number` → "Số TT" (Column 3 - Serial number from sheet)
+  - `district` → "Quận/huyện" (Column 4 - District)
+  - `boat_number` → "Số ĐK" (Column 5 - Registration number, e.g., "ĐNa-90006-TS")
+  - `registration_date` → "Ngày ĐK" (Column 6 - Date in dd/mm/yyyy format)
+  - `boat_group` → "Nhóm tàu" (Column 10 - Boat classification/group)
+
+### Fishing Operations
+  - `main_job` → "Nghề chính" (Column 11 - Main fishing job)
+  - `side_job` → "Nghề phụ" (Column 12 - Side fishing job)
+  - `boat_members` → "Số thuyền viên" (Column 13 - Number of crew members)
+
+### Owner Information
+  - `owner_name` → "Chủ phương tiện" (Column 14 - Owner's name)
+  - `citizen_id` → "Số CMND" (Column 15 - Citizen ID number)
+  - `phone` → "Điện thoại" (Column 17 - Phone number)
+  - `address` → "Địa chỉ" (Column 18 - Owner's address)
+
+### Inspection & Technical Details
+  - `inspection_number` → "Số sổ đăng kiểm/Sổ QLKT" (Column 23 - Inspection registration)
+  - `inspection_expiry_date` → "Ngày hết hạn đăng kiểm" (Column 26 - Expiry date in dd/mm/yyyy)
+  - `boat_length` → "Lmax (m)" (Column 37 - Maximum length in meters)
+  - `total_power` → "Tổng công suất" (Column 37 - Total engine power in CV)
+
+### Implementation Notes
+- Mapping function implemented in `lib/google-sheets.ts` converts between English keys and Vietnamese headers
+- Column positions explicitly documented for accurate data retrieval
+- Example boat groups: "Câu Rê", "Rê 7", "Công suất từ 400cv - nhỏ hơn 1000cv"
 
 ## 6. Functional Requirements
 
