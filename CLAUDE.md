@@ -91,9 +91,11 @@ npm run dev
 ```
 
 This enables:
-- `USE_MOCK_DATA=true` - Uses 20 mock boats from `lib/mock-data.ts`
+- `USE_MOCK_DATA=true` - Uses 50 generated mock boats from `lib/mock-data.ts`
 - `SKIP_AUTH=true` - Bypasses authentication, direct admin access
 - Admin shows "DEV MODE" badge
+
+**Note:** The mock data is dynamically generated using a generator function. To change the number of boats, edit `MOCK_BOAT_COUNT` in `lib/mock-data.ts`.
 
 ### Production Setup
 

@@ -19,7 +19,7 @@ cp .env.local.development .env.local
 
 This creates a `.env.local` file with:
 ```env
-USE_MOCK_DATA=true  # Use 20 mock boats instead of Google Sheets
+USE_MOCK_DATA=true  # Use 50 generated mock boats instead of Google Sheets
 SKIP_AUTH=true      # Bypass authentication
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
@@ -38,7 +38,7 @@ Open your browser and visit:
 http://localhost:3000
 
 **New!** The home page now includes a **demo QR code** you can scan with your phone:
-- Working QR code for boat #1 (Tàu ĐNa-90006-TS)
+- Working QR code for boat #1
 - Step-by-step scanning instructions
 - Direct link button as alternative
 - No admin access needed to test!
@@ -47,41 +47,60 @@ http://localhost:3000
 http://localhost:3000/admin
 
 Features you can test:
-- View list of 20 mock boats
+- View list of 50 generated mock boats
 - Search boats by number or owner name
-- Pagination (20 boats per page)
+- Pagination (20 boats per page - 3 pages total)
 - Generate QR codes for any boat
 - Download QR codes as PNG
 
 #### 🚢 Boat Detail Page
 http://localhost:3000/boats/1
 
-Try different IDs: `/boats/2`, `/boats/3`, etc. (up to 20)
+Try different IDs: `/boats/2`, `/boats/3`, etc. (up to 50)
 
 ---
 
 ## Mock Data Details
 
+### Generator Function
+
+The mock data is **dynamically generated** using a smart generator function (`lib/mock-data.ts`):
+
+**Features:**
+- 🔢 Configurable count (currently 50 boats, easily adjustable)
+- 🎲 Randomized realistic Vietnamese data
+- 📊 Smart correlations (crew size matches boat power, specs match classification)
+- 🌐 Data pools with Vietnamese names, streets, and fishing terminology
+
 ### What's Included
 
-The mock data (`lib/mock-data.ts`) includes:
-- **20 sample boats** with realistic Vietnamese data matching the actual PDF schema
-- Multiple districts: Sơn Trà, Thanh Khê, Ngũ Hành Sơn, Liên Chiểu, Hải Châu
-- Boat groups: "Câu Rê", "Rê 7", "Công suất từ 400cv - nhỏ hơn 1000cv", etc.
-- Different fishing jobs: Cá ngừ, Tôm hùm, Mực, Ghẹ, Cá cơm, etc.
-- Complete owner information with addresses and phone numbers
-- Inspection details with registration numbers and expiry dates
-- Technical specifications: boat length (9.80-22.00m) and total power (250-1200 CV)
+The generated data includes:
+- **50 boats** with realistic Vietnamese data matching the actual PDF schema
+- **5 districts**: Sơn Trà, Thanh Khê, Ngũ Hành Sơn, Liên Chiểu, Hải Châu
+- **14 boat groups**: Câu Rê, Rê 5-10, Câu, Câu vồng, Lưới kéo, Lưới rê, power classifications
+- **12 main fishing jobs**: Cá ngừ, Tôm hùm, Mực, Ghẹ, Cá cơm, Cá trích, etc.
+- **15 side fishing jobs**: Including "Không" (none)
+- **Vietnamese names**: Realistic combinations from 15 family names, 14 middle names, 30 given names
+- **Realistic addresses**: 20 Da Nang streets with proper Vietnamese formatting
+- **Phone numbers**: Valid Vietnamese mobile prefixes (090x, 093x, 097x, 032x, etc.)
+- **Citizen IDs**: Realistic 12-digit Vietnamese ID formats
 
-### Sample Boats
+### Smart Generation Logic
 
-| ID | Boat Number | Owner Name | District | Boat Group | Length | Power |
-|----|-------------|------------|----------|------------|--------|-------|
-| 1  | ĐNa-90006-TS | Trần Văn Dàng | Sơn Trà | Câu Rê | 16.90m | 700 CV |
-| 2  | ĐNa-90009-TS | Trần Tiến Thanh | Thanh Khê | Rê 7 | 18.60m | 294 CV |
-| 3  | ĐNa-90011-TS | Phạm Văn Tài | Thanh Khê | Công suất từ 400cv - nhỏ hơn 1000cv | 18.20m | 865 CV |
-| ... | ... | ... | ... | ... | ... | ... |
-| 20 | ĐN-20000 | Huỳnh Thị Cẩm | Ngũ Hành Sơn | Câu | 12.10m | 390 CV |
+The generator creates **correlated data** for realism:
+
+| Boat Group | Crew Size | Length (m) | Power (CV) |
+|------------|-----------|------------|------------|
+| 90-400 CV | 3-5 | 8.0-14.0 | 90-390 |
+| 400-1000 CV | 6-10 | 14.0-20.0 | 400-990 |
+| 1000+ CV | 10-15 | 20.0-30.0 | 1000-2000 |
+| Other groups | 4-12 | 10.0-25.0 | 250-1200 |
+
+**Additional Intelligence:**
+- Inspection expiry dates are 1-3 years after registration date
+- Boat numbers use mixed formats: 70% ĐNa-XXXXX-TS, 30% ĐN-XXXXX
+- Registration dates range from 2020-2025
+- Addresses alternate between street addresses and ward (Tổ) addresses
 
 ---
 
@@ -210,39 +229,44 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 ---
 
-## Adding More Mock Data
+## Customizing Mock Data
 
-To add more boats, edit `lib/mock-data.ts`:
+### Change the Number of Boats
+
+To generate more or fewer boats, edit the configuration in `lib/mock-data.ts`:
 
 ```typescript
-mockBoats.push({
-  id: "21",
-  serial_number: "21",
-  district: "Sơn Trà",
-  boat_number: "ĐN-51000",
-  registration_date: "20/01/2025",
-  boat_group: "Câu Rê",
-  main_job: "Đánh bắt cá ngừ",
-  side_job: "Đánh bắt mực",
-  boat_members: "8",
-  owner_name: "Nguyễn Văn Test",
-  citizen_id: "201234599",
-  phone: "0905123456",
-  address: "123 Test Street, Đà Nẵng",
-  inspection_number: "051000/ĐN",
-  inspection_expiry_date: "20/01/2026",
-  boat_length: "17.50",
-  total_power: "720",
-});
+// Change this constant to generate different amounts
+const MOCK_BOAT_COUNT = 100; // Default: 50
 ```
 
-**Note:** The schema now includes:
-- `serial_number` - Serial number from sheet
-- `boat_group` - Boat classification (renamed from `boat_type`)
-- `inspection_number` - Inspection registration number
-- `inspection_expiry_date` - Inspection expiry date
-- `boat_length` - Maximum length in meters
-- `total_power` - Total engine power in CV
+**Examples:**
+- `MOCK_BOAT_COUNT = 20` - Quick testing with minimal data
+- `MOCK_BOAT_COUNT = 100` - Realistic volume testing
+- `MOCK_BOAT_COUNT = 1000` - Stress testing pagination and search
+
+### Customize Data Pools
+
+You can also customize the data pools to match your specific needs:
+
+```typescript
+// Add more districts
+const DISTRICTS = ["Sơn Trà", "Thanh Khê", "Your District"];
+
+// Add more boat groups
+const BOAT_GROUPS = ["Câu Rê", "Your Custom Group"];
+
+// Add more fishing jobs
+const MAIN_JOBS = ["Đánh bắt cá ngừ", "Your Custom Job"];
+```
+
+### Generator Benefits
+
+✅ **No manual data entry** - Just change one constant
+✅ **Consistent data** - All generated boats follow the schema
+✅ **Realistic correlations** - Crew size, boat specs, and power match logically
+✅ **Easy testing** - Generate 1000 boats to test pagination performance
+✅ **Vietnamese authenticity** - Names, addresses, and IDs are realistically formatted
 
 ---
 
