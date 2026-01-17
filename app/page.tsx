@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Ship, QrCode, Shield, ExternalLink } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 
@@ -50,7 +56,8 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <CardDescription className="text-center">
-                Quét mã QR trên tàu để xem thông tin chi tiết về tàu cá, chủ tàu và nghề khai thác
+                Quét mã QR trên tàu để xem thông tin chi tiết về tàu cá, chủ tàu
+                và nghề khai thác
               </CardDescription>
             </CardContent>
           </Card>
@@ -64,7 +71,8 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <CardDescription className="text-center">
-                Hiển thị thông tin đăng ký, loại tàu, số thuyền viên và thông tin liên hệ chủ tàu
+                Hiển thị thông tin đăng ký, loại tàu, số thuyền viên và thông
+                tin liên hệ chủ tàu
               </CardDescription>
             </CardContent>
           </Card>
@@ -78,7 +86,8 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <CardDescription className="text-center">
-                Hệ thống quản trị cho phép tạo mã QR, tìm kiếm và quản lý thông tin tàu cá
+                Hệ thống quản trị cho phép tạo mã QR, tìm kiếm và quản lý thông
+                tin tàu cá
               </CardDescription>
             </CardContent>
           </Card>
@@ -89,7 +98,8 @@ export default function Home() {
           <CardHeader className="text-center pb-4">
             <CardTitle className="text-2xl">Thử nghiệm ngay</CardTitle>
             <CardDescription className="text-base">
-              Quét mã QR bên dưới bằng camera điện thoại để xem thông tin mẫu của tàu cá
+              Quét mã QR bên dưới bằng camera điện thoại để xem thông tin mẫu
+              của tàu cá
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -98,14 +108,13 @@ export default function Home() {
               <div className="flex flex-col items-center">
                 <div className="bg-white p-6 rounded-lg shadow-md">
                   <QRCodeSVG
-                    value={`${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/boats/1`}
+                    value={`${
+                      process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+                    }/boats/1`}
                     size={200}
                     level="H"
                   />
                 </div>
-                <p className="mt-4 text-sm text-muted-foreground text-center">
-                  Tàu ĐN-12345 - Nguyễn Văn An
-                </p>
               </div>
 
               {/* Instructions */}
@@ -193,7 +202,8 @@ export default function Home() {
               <div>
                 <h3 className="font-semibold mb-1">Liên hệ</h3>
                 <p className="text-muted-foreground">
-                  Sử dụng thông tin liên hệ được hiển thị để liên lạc với chủ tàu
+                  Sử dụng thông tin liên hệ được hiển thị để liên lạc với chủ
+                  tàu
                 </p>
               </div>
             </div>
@@ -204,9 +214,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t bg-white/80 backdrop-blur-sm mt-16">
         <div className="container mx-auto px-4 py-8 text-center text-sm text-muted-foreground">
-          <p>
-            QR Code Tàu Cá Đà Nẵng
-          </p>
+          <p>QR Code Tàu Cá Đà Nẵng</p>
           <p className="mt-1">
             Sở Nông nghiệp và Phát triển Nông thôn Thành phố Đà Nẵng
           </p>
