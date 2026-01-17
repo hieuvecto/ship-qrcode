@@ -72,20 +72,40 @@ GOOGLE_SHEET_NAME=TauCa
    - Number of rows loaded
    - Column mapping
 
-3. **Verify your column headers match the expected Vietnamese headers:**
-   ```
-   Số TT, Quận/huyện, Số ĐK, Ngày ĐK, Nhóm tàu,
-   Nghề chính, Nghề phụ, Số thuyền viên, Chủ phương tiện,
-   Số CMND, Điện thoại, Địa chỉ, Số sổ đăng kiểm/Sổ QLKT,
-   Ngày hết hạn đăng kiểm, Lmax (m), Tổng công suất
-   ```
+3. **Verify your columns are in the correct order:**
 
-   **Note:** The application does not require an "ID" column. It uses "Số TT" (serial number) as the primary identifier.
+   The application uses **column positions** (indices) instead of column names, so the order is critical:
 
-4. **Check for exact matches:**
-   - Headers are case-sensitive
-   - Watch out for extra spaces
-   - Vietnamese characters must match exactly (e.g., "Quận/huyện" not "Quận/Huyện")
+   | Position | Column | Vietnamese Name |
+   |----------|--------|-----------------|
+   | A (1st) | Serial Number | Số TT |
+   | B (2nd) | District | Quận/huyện |
+   | C (3rd) | Boat Number | Số ĐK |
+   | D (4th) | Registration Date | Ngày ĐK |
+   | E (5th) | Boat Group | Nhóm tàu |
+   | F (6th) | Main Job | Nghề chính |
+   | G (7th) | Side Job | Nghề phụ |
+   | H (8th) | Boat Members | Số thuyền viên |
+   | I (9th) | Owner Name | Chủ phương tiện |
+   | J (10th) | Citizen ID | Số CMND |
+   | K (11th) | Phone | Điện thoại |
+   | L (12th) | Address | Địa chỉ |
+   | M (13th) | Inspection Number | Số sổ đăng kiểm/Sổ QLKT |
+   | N (14th) | Inspection Expiry | Ngày hết hạn đăng kiểm |
+   | O (15th) | Boat Length | Lmax (m) |
+   | P (16th) | Total Power | Tổng công suất |
+
+   **Important Notes:**
+   - The application reads data by column position, not by header names
+   - Column headers can have minor variations in spelling or spacing without causing issues
+   - The order of columns must match the table above
+   - The application does not require an "ID" column - it uses "Số TT" (serial number) as the primary identifier
+
+4. **Verify column order:**
+   - The application reads data by column position (A, B, C, D, etc.)
+   - Column headers can vary, but the **order must be correct**
+   - First column (A) must be "Số TT" (serial number)
+   - Remaining columns must follow the order shown in the table above
 
 ---
 

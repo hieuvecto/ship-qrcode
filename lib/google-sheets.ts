@@ -7,25 +7,48 @@ import { logger } from "./logger";
 // If your sheet has headers in row 5, set GOOGLE_SHEET_HEADER_ROW=5 in .env
 const HEADER_ROW_INDEX = parseInt(process.env.GOOGLE_SHEET_HEADER_ROW || "1", 10);
 
-// Column mapping: English keys -> Vietnamese headers (from PDF schema)
+// Column mapping: Field names -> Column indices (0-based, where A=0, B=1, C=2, etc.)
+// This approach uses column positions instead of header names to avoid issues with header variations
+// Based on the schema from database/KT_TAUTHUYEN_sheet.pdf
 // Note: "ID" column does not exist in the actual sheet; we use "Số TT" (serial_number) as the primary identifier
+export const COLUMN_INDICES = {
+  serial_number: 0,      // Column A: Số TT (Column 3 in original system) - Used as primary identifier
+  district: 1,           // Column B: Quận/huyện (Column 4)
+  boat_number: 2,        // Column C: Số ĐK (Column 5)
+  registration_date: 3,  // Column D: Ngày ĐK (Column 6) (dd/mm/yyyy)
+  boat_group: 4,         // Column E: Nhóm tàu (Column 10)
+  main_job: 5,           // Column F: Nghề chính (Column 11)
+  side_job: 6,           // Column G: Nghề phụ (Column 12)
+  boat_members: 7,       // Column H: Số thuyền viên (Column 13)
+  owner_name: 8,         // Column I: Chủ phương tiện (Column 14)
+  citizen_id: 9,         // Column J: Số CMND (Column 15)
+  phone: 10,             // Column K: Điện thoại (Column 17)
+  address: 11,           // Column L: Địa chỉ (Column 18)
+  inspection_number: 12, // Column M: Số sổ đăng kiểm/Sổ QLKT (Column 23)
+  inspection_expiry_date: 13, // Column N: Ngày hết hạn đăng kiểm (Column 26) (dd/mm/yyyy)
+  boat_length: 14,       // Column O: Lmax (m) (Column 37)
+  total_power: 15,       // Column P: Tổng công suất (Column 37)
+} as const;
+
+// Legacy column mapping for reference (Vietnamese header names)
+// Kept for documentation purposes - the code now uses COLUMN_INDICES instead
 export const COLUMN_MAPPING = {
-  serial_number: "Số TT", // Column 3 - Used as primary identifier
-  district: "Quận/huyện", // Column 4
-  boat_number: "Số ĐK", // Column 5
-  registration_date: "Ngày ĐK", // Column 6 (dd/mm/yyyy)
-  boat_group: "Nhóm tàu", // Column 10
-  main_job: "Nghề chính", // Column 11
-  side_job: "Nghề phụ", // Column 12
-  boat_members: "Số thuyền viên", // Column 13
-  owner_name: "Chủ phương tiện", // Column 14
-  citizen_id: "Số CMND", // Column 15
-  phone: "Điện thoại", // Column 17
-  address: "Địa chỉ", // Column 18
-  inspection_number: "Số sổ đăng kiểm/Sổ QLKT", // Column 23
-  inspection_expiry_date: "Ngày hết hạn đăng kiểm", // Column 26 (dd/mm/yyyy)
-  boat_length: "Lmax (m)", // Column 37
-  total_power: "Tổng công suất", // Column 37
+  serial_number: "Số TT",
+  district: "Quận/huyện",
+  boat_number: "Số ĐK",
+  registration_date: "Ngày ĐK",
+  boat_group: "Nhóm tàu",
+  main_job: "Nghề chính",
+  side_job: "Nghề phụ",
+  boat_members: "Số thuyền viên",
+  owner_name: "Chủ phương tiện",
+  citizen_id: "Số CMND",
+  phone: "Điện thoại",
+  address: "Địa chỉ",
+  inspection_number: "Số sổ đăng kiểm/Sổ QLKT",
+  inspection_expiry_date: "Ngày hết hạn đăng kiểm",
+  boat_length: "Lmax (m)",
+  total_power: "Tổng công suất",
 } as const;
 
 // Initialize Google Sheets client
@@ -77,27 +100,38 @@ export async function getGoogleSheetsClient() {
 
 // Transform sheet row to Boat object
 // Note: We use serial_number (Số TT) as the id field since the sheet doesn't have an "ID" column
+// This function uses column indices instead of header names to avoid issues with header variations
 export function rowToBoat(row: any): Boat {
-  const serialNumber = row.get(COLUMN_MAPPING.serial_number) || "";
+  // Access row data by column index using _rawData array
+  // Note: _rawData is a private property, but we use it to access columns by index instead of header names
+  const rawData = (row as any)._rawData || [];
+
+  // Helper function to safely get cell value by index
+  const getCellValue = (index: number): string => {
+    const value = rawData[index];
+    return value !== null && value !== undefined ? String(value).trim() : "";
+  };
+
+  const serialNumber = getCellValue(COLUMN_INDICES.serial_number);
 
   return {
     id: serialNumber, // Use serial_number as the primary identifier
     serial_number: serialNumber,
-    district: row.get(COLUMN_MAPPING.district) || "",
-    boat_number: row.get(COLUMN_MAPPING.boat_number) || "",
-    registration_date: row.get(COLUMN_MAPPING.registration_date) || "",
-    boat_group: row.get(COLUMN_MAPPING.boat_group) || "",
-    main_job: row.get(COLUMN_MAPPING.main_job) || "",
-    side_job: row.get(COLUMN_MAPPING.side_job) || "",
-    boat_members: row.get(COLUMN_MAPPING.boat_members) || "",
-    owner_name: row.get(COLUMN_MAPPING.owner_name) || "",
-    citizen_id: row.get(COLUMN_MAPPING.citizen_id) || "",
-    phone: row.get(COLUMN_MAPPING.phone) || "",
-    address: row.get(COLUMN_MAPPING.address) || "",
-    inspection_number: row.get(COLUMN_MAPPING.inspection_number) || "",
-    inspection_expiry_date: row.get(COLUMN_MAPPING.inspection_expiry_date) || "",
-    boat_length: row.get(COLUMN_MAPPING.boat_length) || "",
-    total_power: row.get(COLUMN_MAPPING.total_power) || "",
+    district: getCellValue(COLUMN_INDICES.district),
+    boat_number: getCellValue(COLUMN_INDICES.boat_number),
+    registration_date: getCellValue(COLUMN_INDICES.registration_date),
+    boat_group: getCellValue(COLUMN_INDICES.boat_group),
+    main_job: getCellValue(COLUMN_INDICES.main_job),
+    side_job: getCellValue(COLUMN_INDICES.side_job),
+    boat_members: getCellValue(COLUMN_INDICES.boat_members),
+    owner_name: getCellValue(COLUMN_INDICES.owner_name),
+    citizen_id: getCellValue(COLUMN_INDICES.citizen_id),
+    phone: getCellValue(COLUMN_INDICES.phone),
+    address: getCellValue(COLUMN_INDICES.address),
+    inspection_number: getCellValue(COLUMN_INDICES.inspection_number),
+    inspection_expiry_date: getCellValue(COLUMN_INDICES.inspection_expiry_date),
+    boat_length: getCellValue(COLUMN_INDICES.boat_length),
+    total_power: getCellValue(COLUMN_INDICES.total_power),
   };
 }
 

@@ -2,7 +2,7 @@
 
 import { unstable_cache } from "next/cache";
 import { Boat, BoatListResponse } from "@/types/boat";
-import { getBoatsSheet, rowToBoat, COLUMN_MAPPING } from "@/lib/google-sheets";
+import { getBoatsSheet, rowToBoat, COLUMN_INDICES } from "@/lib/google-sheets";
 import { mockBoats } from "@/lib/mock-data";
 import { logger } from "@/lib/logger";
 
@@ -38,8 +38,14 @@ export async function getBoatById(id: string): Promise<Boat | null> {
         const rows = await sheet.getRows();
         logger.sheets.rowsLoaded(sheet.title, rows.length);
 
-        // Search by serial_number (Số TT) since the sheet doesn't have an "ID" column
-        const row = rows.find((r) => r.get(COLUMN_MAPPING.serial_number) === id);
+        // Search by serial_number (Số TT) using column index since the sheet doesn't have an "ID" column
+        // Note: _rawData is a private property, but we use it to access columns by index
+        const row = rows.find((r) => {
+          const rawData = (r as any)._rawData || [];
+          const serialNumber = rawData[COLUMN_INDICES.serial_number];
+          return serialNumber !== null && serialNumber !== undefined && String(serialNumber).trim() === id;
+        });
+
         if (!row) {
           logger.warn("Boats", `Boat with serial_number "${id}" not found`);
           return null;

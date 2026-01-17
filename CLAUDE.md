@@ -118,26 +118,30 @@ Sheet name: `Boats` with columns (Vietnamese headers from PDF schema):
 
 **Schema Reference:** `database/KT_TAUTHUYEN_sheet.pdf`
 
-### Column Mapping (Code → Vietnamese Header)
+### Column Mapping (By Position)
+
+**Important:** The application uses **column positions** (indices) instead of header names to avoid issues with header variations. The order of columns must match the schema exactly.
 
 **Note:** The Google Sheet does not have an "ID" column. The `id` field in the code is derived from `serial_number` (Số TT) and used for QR codes and URLs.
 
-- `serial_number` → "Số TT" (Column 3) - Serial number - **Primary identifier**
-- `district` → "Quận/huyện" (Column 4) - District
-- `boat_number` → "Số ĐK" (Column 5) - Registration number
-- `registration_date` → "Ngày ĐK" (Column 6) - Registration date (dd/mm/yyyy)
-- `boat_group` → "Nhóm tàu" (Column 10) - Boat group/classification
-- `main_job` → "Nghề chính" (Column 11) - Main fishing job
-- `side_job` → "Nghề phụ" (Column 12) - Side fishing job
-- `boat_members` → "Số thuyền viên" (Column 13) - Number of crew members
-- `owner_name` → "Chủ phương tiện" (Column 14) - Owner name
-- `citizen_id` → "Số CMND" (Column 15) - Citizen ID number
-- `phone` → "Điện thoại" (Column 17) - Phone number
-- `address` → "Địa chỉ" (Column 18) - Address
-- `inspection_number` → "Số sổ đăng kiểm/Sổ QLKT" (Column 23) - Inspection registration number
-- `inspection_expiry_date` → "Ngày hết hạn đăng kiểm" (Column 26) - Inspection expiry date (dd/mm/yyyy)
-- `boat_length` → "Lmax (m)" (Column 37) - Maximum boat length in meters
-- `total_power` → "Tổng công suất" (Column 37) - Total engine power in CV
+| Position | Code Field | Vietnamese Header | PDF Column | Description |
+|----------|-----------|-------------------|------------|-------------|
+| A (0) | `serial_number` | Số TT | 3 | Serial number - **Primary identifier** |
+| B (1) | `district` | Quận/huyện | 4 | District |
+| C (2) | `boat_number` | Số ĐK | 5 | Registration number |
+| D (3) | `registration_date` | Ngày ĐK | 6 | Registration date (dd/mm/yyyy) |
+| E (4) | `boat_group` | Nhóm tàu | 10 | Boat group/classification |
+| F (5) | `main_job` | Nghề chính | 11 | Main fishing job |
+| G (6) | `side_job` | Nghề phụ | 12 | Side fishing job |
+| H (7) | `boat_members` | Số thuyền viên | 13 | Number of crew members |
+| I (8) | `owner_name` | Chủ phương tiện | 14 | Owner name |
+| J (9) | `citizen_id` | Số CMND | 15 | Citizen ID number |
+| K (10) | `phone` | Điện thoại | 17 | Phone number |
+| L (11) | `address` | Địa chỉ | 18 | Address |
+| M (12) | `inspection_number` | Số sổ đăng kiểm/Sổ QLKT | 23 | Inspection registration number |
+| N (13) | `inspection_expiry_date` | Ngày hết hạn đăng kiểm | 26 | Inspection expiry date (dd/mm/yyyy) |
+| O (14) | `boat_length` | Lmax (m) | 37 | Maximum boat length in meters |
+| P (15) | `total_power` | Tổng công suất | 37 | Total engine power in CV |
 
 ### Example Boat Groups
 - "Câu Rê" - Hook and gillnet fishing
