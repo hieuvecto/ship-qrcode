@@ -8,9 +8,9 @@ import { logger } from "./logger";
 const HEADER_ROW_INDEX = parseInt(process.env.GOOGLE_SHEET_HEADER_ROW || "1", 10);
 
 // Column mapping: English keys -> Vietnamese headers (from PDF schema)
+// Note: "ID" column does not exist in the actual sheet; we use "Số TT" (serial_number) as the primary identifier
 export const COLUMN_MAPPING = {
-  id: "ID", // Auto-generated ID for QR codes
-  serial_number: "Số TT", // Column 3
+  serial_number: "Số TT", // Column 3 - Used as primary identifier
   district: "Quận/huyện", // Column 4
   boat_number: "Số ĐK", // Column 5
   registration_date: "Ngày ĐK", // Column 6 (dd/mm/yyyy)
@@ -76,10 +76,13 @@ export async function getGoogleSheetsClient() {
 }
 
 // Transform sheet row to Boat object
+// Note: We use serial_number (Số TT) as the id field since the sheet doesn't have an "ID" column
 export function rowToBoat(row: any): Boat {
+  const serialNumber = row.get(COLUMN_MAPPING.serial_number) || "";
+
   return {
-    id: row.get(COLUMN_MAPPING.id) || "",
-    serial_number: row.get(COLUMN_MAPPING.serial_number) || "",
+    id: serialNumber, // Use serial_number as the primary identifier
+    serial_number: serialNumber,
     district: row.get(COLUMN_MAPPING.district) || "",
     boat_number: row.get(COLUMN_MAPPING.boat_number) || "",
     registration_date: row.get(COLUMN_MAPPING.registration_date) || "",

@@ -119,8 +119,10 @@ Sheet name: `Boats` with columns (Vietnamese headers from PDF schema):
 **Schema Reference:** `database/KT_TAUTHUYEN_sheet.pdf`
 
 ### Column Mapping (Code → Vietnamese Header)
-- `id` → "ID" - Auto-generated unique identifier for QR codes
-- `serial_number` → "Số TT" (Column 3) - Serial number
+
+**Note:** The Google Sheet does not have an "ID" column. The `id` field in the code is derived from `serial_number` (Số TT) and used for QR codes and URLs.
+
+- `serial_number` → "Số TT" (Column 3) - Serial number - **Primary identifier**
 - `district` → "Quận/huyện" (Column 4) - District
 - `boat_number` → "Số ĐK" (Column 5) - Registration number
 - `registration_date` → "Ngày ĐK" (Column 6) - Registration date (dd/mm/yyyy)

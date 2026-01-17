@@ -1,6 +1,6 @@
 export interface Boat {
-  id: string;
-  serial_number: string; // Số TT - Column 3
+  id: string; // Derived from serial_number (used for QR codes and URLs)
+  serial_number: string; // Số TT - Column 3 - Primary identifier in Google Sheet
   district: string;
   boat_number: string;
   registration_date: string;

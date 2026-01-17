@@ -49,7 +49,9 @@ export function BoatTable({ boats }: BoatTableProps) {
               <TableHead>{vi.boat.ownerName}</TableHead>
               <TableHead>{vi.boat.district}</TableHead>
               <TableHead>{vi.boat.boatGroup}</TableHead>
-              <TableHead className="text-right">{vi.admin.generateQR}</TableHead>
+              <TableHead className="text-right">
+                {vi.admin.generateQR}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -58,17 +60,15 @@ export function BoatTable({ boats }: BoatTableProps) {
                 <TableCell>
                   <Badge variant="outline">{boat.id}</Badge>
                 </TableCell>
-                <TableCell className="font-medium">{boat.boat_number}</TableCell>
+                <TableCell className="font-medium">
+                  {boat.boat_number}
+                </TableCell>
                 <TableCell>{boat.owner_name}</TableCell>
                 <TableCell>{boat.district}</TableCell>
                 <TableCell>{boat.boat_group}</TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      asChild
-                    >
+                    <Button variant="outline" size="sm" asChild>
                       <Link href={`/boats/${boat.id}`} target="_blank">
                         <Eye className="mr-1 h-4 w-4" />
                         {vi.admin.viewDetails}

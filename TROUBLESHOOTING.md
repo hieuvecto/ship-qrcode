@@ -74,11 +74,13 @@ GOOGLE_SHEET_NAME=TauCa
 
 3. **Verify your column headers match the expected Vietnamese headers:**
    ```
-   ID, Số TT, Quận/huyện, Số ĐK, Ngày ĐK, Nhóm tàu,
+   Số TT, Quận/huyện, Số ĐK, Ngày ĐK, Nhóm tàu,
    Nghề chính, Nghề phụ, Số thuyền viên, Chủ phương tiện,
    Số CMND, Điện thoại, Địa chỉ, Số sổ đăng kiểm/Sổ QLKT,
    Ngày hết hạn đăng kiểm, Lmax (m), Tổng công suất
    ```
+
+   **Note:** The application does not require an "ID" column. It uses "Số TT" (serial number) as the primary identifier.
 
 4. **Check for exact matches:**
    - Headers are case-sensitive
